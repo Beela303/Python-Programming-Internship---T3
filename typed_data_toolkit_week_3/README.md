@@ -2,6 +2,10 @@
 
 A small, production-minded Python project for validating and normalizing moderately sized CSV or JSON datasets. It demonstrates type hints, dataclasses, algorithms, standard-library collections, a command-line interface, testing, and performance reasoning.
 
+![Demo](./screenshots/demo_people_typed_data_toolkit.jpg)
+![Demo](./screenshots/demo_people_2_typed_data_toolkit.jpg)
+![Help](./screenshots/demo_help_typed_data_toolkit.jpg)
+
 ## What it does
 
 The pipeline follows a predictable sequence:
@@ -35,12 +39,12 @@ The email check is intentionally pragmatic, not a complete implementation of eve
 From the project root:
 
 ```bash
-python -m venv .venv
+python -m venv venv
 ```
 
 Activate the environment:
 
-- Windows PowerShell: `.venv\Scripts\Activate.ps1`
+- Windows PowerShell: `.venv\Scripts\Activate`
 - macOS/Linux: `source .venv/bin/activate`
 
 Install the project and developer tools:

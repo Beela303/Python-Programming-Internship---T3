@@ -1,0 +1,15 @@
+{
+  "input_path": "data\\people.csv",
+  "input_format": "csv",
+  "total_records": 1000,
+  "clean_records": 934,
+  "invalid_records": 66,
+  "error_counts": {
+    "duplicate_record_id": 10,
+    "invalid_age:must_be_between_0_and_120": 18,
+    "invalid_email:expected_name_at_domain": 24,
+    "missing_required_field:name": 14
+  },
+  "duplicate_ids": 10,
+  "elapsed_seconds": 0.051782
+}

@@ -2,6 +2,8 @@
 
 An intermediate Python project demonstrating reusable data-processing components, eager versus lazy evaluation, safe resource management, and clean project structure.
 
+![Demo](./screenshots/demo_data_pipeline.jpg)
+
 ## Learning objectives
 
 - **First-class functions:** pass functions into reusable filtering and mapping components.
@@ -74,6 +76,8 @@ The program demonstrates:
 Logging output includes function calls and timing information. Exact execution times will vary by machine and workload.
 
 ### 3. Run the unit tests
+
+![Tests](./screenshots/tests_data_pipeline.jpg)
 
 From the project root:
 

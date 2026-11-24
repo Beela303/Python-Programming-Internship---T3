@@ -1,0 +1,14 @@
+README.md
+pyproject.toml
+src/data_toolkit/__init__.py
+src/data_toolkit/cli.py
+src/data_toolkit/io.py
+src/data_toolkit/models.py
+src/data_toolkit/pipeline.py
+src/typed_data_toolkit.egg-info/PKG-INFO
+src/typed_data_toolkit.egg-info/SOURCES.txt
+src/typed_data_toolkit.egg-info/dependency_links.txt
+src/typed_data_toolkit.egg-info/entry_points.txt
+src/typed_data_toolkit.egg-info/requires.txt
+src/typed_data_toolkit.egg-info/top_level.txt
+tests/test_pipeline.py

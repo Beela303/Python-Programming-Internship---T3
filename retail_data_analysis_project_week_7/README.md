@@ -2,7 +2,9 @@
 
 An project that turns deliberately messy retail CSV files into a validated analytical dataset, reproducible summaries, and auditable exports.
 
-## What it demonstrates
+![Pipeline](./screenshots/pipeline_retail.jpg)
+
+## Features
 
 - Loading multiple tabular sources with pandas.
 - Cleaning column names, types, duplicates, invalid values, and missing values.
@@ -39,7 +41,7 @@ retail_data_analysis_project/
 
 ## Dataset
 
-The project uses a fictional retail business. The raw inputs are:
+The raw inputs are:
 
 - `orders.csv`: order lines, dates, quantities, unit prices, discounts, and customer/product keys.
 - `customers.csv`: customer names and sales regions.
@@ -52,17 +54,17 @@ The raw files intentionally include duplicate order lines, missing values, malfo
 Python 3.10+ is recommended.
 
 ```bash
-python -m venv .venv
+python -m venv venv
 ```
 
 Activate it:
 
 ```bash
 # Windows PowerShell
-.venv\Scripts\Activate.ps1
+.venv\Scripts\Activate
 
 # macOS / Linux
-source .venv/bin/activate
+source venv/bin/activate
 ```
 
 Install dependencies:
@@ -78,8 +80,10 @@ From the project root:
 ```bash
 python run_pipeline.py
 ```
+![Pipeline](./screenshots/pipeline_retail.jpg)
 
-The pipeline reads only from `data/raw/` and writes deterministic outputs to `data/processed/` and `exports/`. It does not modify the raw inputs.
+The pipeline reads only from `data/raw/` and writes deterministic outputs to `data/processed/` and `exports/`. 
+It does not modify the raw inputs.
 
 ### Main outputs
 
@@ -94,8 +98,6 @@ The pipeline reads only from `data/raw/` and writes deterministic outputs to `da
 | `exports/monthly_summary.csv` | Monthly sales trend |
 | `exports/findings.md` | Plain-language findings generated from the data |
 | `exports/run_manifest.json` | Run timestamp, source file hashes, and output row count |
-
-All money values are represented in the dataset's fictional currency units. The pipeline does not assume a real-world currency.
 
 ## Data quality policy
 
@@ -124,3 +126,4 @@ The analysis uses groupby aggregations, not row-by-row Python loops.
 ```bash
 pytest -q
 ```
+![Tests](./screenshots/tests_retail.jpg)

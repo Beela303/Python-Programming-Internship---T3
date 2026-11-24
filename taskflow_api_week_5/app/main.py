@@ -11,7 +11,6 @@ from app.schemas import (
 )
 from app.services import TaskNotFoundError
 
-
 app = FastAPI(
     title="TaskFlow API",
     description=(
@@ -20,7 +19,6 @@ app = FastAPI(
     ),
     version="1.0.0",
 )
-
 
 @app.exception_handler(TaskNotFoundError)
 async def task_not_found_handler(
@@ -38,7 +36,6 @@ async def task_not_found_handler(
         },
     )
 
-
 @app.exception_handler(RequestValidationError)
 async def validation_exception_handler(
     request: Request,
@@ -50,11 +47,14 @@ async def validation_exception_handler(
             "error": {
                 "code": "VALIDATION_ERROR",
                 "message": "The request data is invalid.",
-                "details": exc.errors(
-                    include_input=False,
-                    include_context=False,
-                    include_url=False,
-                ),
+                "details": [
+                    {
+                        key: value
+                        for key, value in error.items()
+                        if key not in {"input", "ctx", "url"}
+                    }
+                    for error in exc.errors()
+                ],
             }
         },
     )

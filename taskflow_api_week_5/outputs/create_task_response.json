@@ -1,8 +1,0 @@
-{
-  "id": 1,
-  "title": "Learn FastAPI",
-  "description": "Build a typed REST API",
-  "priority": "high",
-  "completed": false,
-  "created_at": "2026-10-29T18:30:00Z"
-}

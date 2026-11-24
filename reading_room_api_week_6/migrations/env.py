@@ -7,7 +7,10 @@ from app.models import User, Book
 
 config = context.config
 if config.config_file_name:
-    fileConfig(config.config_file_name)
+    try:
+        fileConfig(config.config_file_name)
+    except KeyError:
+        pass
 target_metadata = Base.metadata
 
 def run_migrations_offline():

@@ -1,6 +1,7 @@
 # TaskFlow API
 
 A typed REST API built with Python, FastAPI, and Pydantic. It demonstrates RESTful endpoint design, request and response validation, dependency injection, HTTP status codes, JSON communication, structured errors, automated tests, and automatic API documentation.
+![Docs](./screenshots/docs_api.jpg)
 
 ## Features
 
@@ -22,19 +23,19 @@ A typed REST API built with Python, FastAPI, and Pydantic. It demonstrates RESTf
 Create a virtual environment from the project root:
 
 ```bash
-python -m venv .venv
+python -m venv venv
 ```
 
 Activate it:
 
 **Windows Command Prompt**
 ```cmd
-.venv\Scripts\activate.bat
+.venv\Scripts\activate
 ```
 
 **Windows PowerShell**
 ```powershell
-.venv\Scripts\Activate.ps1
+.venv\Scripts\Activate
 ```
 
 **Linux/macOS**
@@ -52,15 +53,18 @@ python -m pip install -r requirements.txt
 
 ```bash
 python -m uvicorn app.main:app --reload
-```
+``` 
 
 Local base URL: `http://127.0.0.1:8000`
 
 ## Automatic documentation
 
 - Swagger UI: `http://127.0.0.1:8000/docs`
+![Docs](./screenshots/docs_api.jpg)
 - ReDoc: `http://127.0.0.1:8000/redoc`
+![ReDoc](./screenshots/redoc_api.jpg)
 - OpenAPI JSON: `http://127.0.0.1:8000/openapi.json`
+![JSON](./screenshots/json_api.jpg)
 
 ## API endpoints
 
@@ -73,6 +77,8 @@ Local base URL: `http://127.0.0.1:8000`
 | DELETE | `/api/v1/tasks/{task_id}` | Delete a task | 204 |
 | GET | `/health` | Health check | 200 |
 
+![Post/Add task](./screenshots/post_api.jpg)
+
 ## Example request
 
 ```json
@@ -83,7 +89,9 @@ Local base URL: `http://127.0.0.1:8000`
 }
 ```
 
-`title` is required and must contain 3–100 characters. `description` is optional and has a maximum length of 500 characters. `priority` can be `low`, `medium`, or `high`.
+`title` is required and must contain 3–100 characters. 
+`description` is optional and has a maximum length of 500 characters. 
+`priority` can be `low`, `medium`, or `high`.
 
 ## Error contract
 
@@ -99,30 +107,14 @@ Errors use a consistent JSON structure:
 }
 ```
 
-Validation errors use the `VALIDATION_ERROR` code and include validation details. Empty PATCH requests return `400`; invalid input returns `422`; missing tasks return `404`.
+Validation errors use the `VALIDATION_ERROR` code and include validation details. 
+Empty PATCH requests return `400`; 
+invalid input returns `422`; 
+missing tasks return `404`.
 
 ## Run tests
 
 ```bash
 python -m pytest -v
 ```
-
-## HTTP and HTTPS
-
-The development server uses HTTP on localhost. In production, deploy behind a TLS-configured platform, reverse proxy, or load balancer and expose the API over HTTPS. HTTPS protects traffic in transit but does not replace authentication or authorization.
-
-## Current limitations
-
-- Tasks are held in memory and disappear when the process restarts.
-- Different worker processes do not share the same task collection.
-- Authentication, authorization, rate limiting, and database persistence are not implemented.
-- Production HTTPS configuration is deployment-specific.
-
-## Suggested next steps
-
-1. Add pagination and filtering.
-2. Add SQLite or PostgreSQL using SQLAlchemy.
-3. Introduce repository and database-session patterns.
-4. Add authentication and per-user task access.
-5. Add structured logging and unexpected-error monitoring.
-6. Add Ruff, Mypy, and CI checks.
+![Tests](./screenshots/pytest_api.jpg)

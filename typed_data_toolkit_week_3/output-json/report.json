@@ -1,0 +1,15 @@
+{
+  "input_path": "data\\people.json",
+  "input_format": "json",
+  "total_records": 5,
+  "clean_records": 1,
+  "invalid_records": 4,
+  "error_counts": {
+    "JSON item 4 is not an object": 1,
+    "duplicate_record_id": 1,
+    "invalid_age:must_be_between_0_and_120": 1,
+    "invalid_email:expected_name_at_domain": 1
+  },
+  "duplicate_ids": 1,
+  "elapsed_seconds": 0.012273
+}

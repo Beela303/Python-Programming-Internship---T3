@@ -20,6 +20,8 @@ Table of Contents
 - "Code Quality" (#code-quality)
 - "Learning Objectives" (#learning-objectives)
 
+![Demo](./demo_task_manager.jpg)
+
 Overview
 
 The Python Task Manager allows users to create tasks, view their tasks, and mark tasks as completed through a command-line interface.

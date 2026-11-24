@@ -1,0 +1,51 @@
+[
+  {
+    "row_number": 2,
+    "source": {
+      "record_id": "J-002",
+      "name": "Chidi Okafor",
+      "email": "bad-email",
+      "age": "31",
+      "country": "Nigeria"
+    },
+    "errors": [
+      "invalid_email:expected_name_at_domain"
+    ]
+  },
+  {
+    "row_number": 3,
+    "source": {
+      "record_id": "J-003",
+      "name": "Maya Chen",
+      "email": "maya@example.org",
+      "age": "150",
+      "country": "Canada"
+    },
+    "errors": [
+      "invalid_age:must_be_between_0_and_120"
+    ]
+  },
+  {
+    "row_number": 4,
+    "source": {
+      "__input_error__": "JSON item 4 is not an object",
+      "__raw__": "this item is not an object"
+    },
+    "errors": [
+      "JSON item 4 is not an object"
+    ]
+  },
+  {
+    "row_number": 5,
+    "source": {
+      "record_id": "J-001",
+      "name": "Duplicate ID",
+      "email": "dupe@example.com",
+      "age": "22",
+      "country": "Ghana"
+    },
+    "errors": [
+      "duplicate_record_id"
+    ]
+  }
+]

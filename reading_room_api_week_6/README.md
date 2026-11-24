@@ -1,6 +1,9 @@
 # Reading Room API
 
-A modular, token-authenticated REST API built with **FastAPI, Pydantic v2 and SQLAlchemy 2**. It provides CRUD operations for a user's personal book collection, filtering, pagination, relational persistence, automated tests, interactive API docs and a Postman collection.
+A modular, token-authenticated REST API built with **FastAPI, Pydantic v2 and SQLAlchemy 2**. 
+It provides CRUD operations for a user's personal book collection, filtering, pagination, relational persistence, automated tests, interactive API docs and a Postman collection.
+![Docs](./screenshots/docs_data.jpg)
+![Docs](./screenshots/docs_2_data.jpg)
 
 ## Features
 
@@ -15,6 +18,13 @@ A modular, token-authenticated REST API built with **FastAPI, Pydantic v2 and SQ
 - Consistent HTTP error status codes and useful `detail` messages.
 - Pytest integration tests, Postman collection, demo script and architecture note.
 - Docker Compose setup for PostgreSQL + API.
+
+![Create Book](./screenshots/create_book_data.jpg)
+![Update Book](./screenshots/update_book_data.jpg)
+![Login](./screenshots/login_data.jpg)
+![Json](./screenshots/json_data.jpg)
+![redoc](./screenshots/redoc_data.jpg)
+![Pytest](./screenshots/pytest_data.jpg)
 
 ## Project structure
 
@@ -49,10 +59,10 @@ reading_room_api/
 
 ```bash
 # 1. Create and activate a virtual environment
-python -m venv .venv
+python -m venv venv
 
 # Windows PowerShell
-.venv\Scripts\Activate.ps1
+.venv\Scripts\Activate
 
 # macOS/Linux
 source .venv/bin/activate
@@ -64,7 +74,8 @@ python -m pip install -r requirements-dev.txt
 cp .env.example .env
 ```
 
-On Windows, copy `.env.example` to `.env` manually or run `Copy-Item .env.example .env` in PowerShell. Change `SECRET_KEY` to a long random value before exposing the service.
+On Windows, copy `.env.example` to `.env` manually or run `Copy-Item .env.example .env` in PowerShell. 
+Change `SECRET_KEY` to a long random value before exposing the service.
 
 Create the database schema for a fresh local SQLite database:
 
@@ -197,8 +208,6 @@ Copy `.env.example` to `.env`. Supported settings include:
 | `ACCESS_TOKEN_EXPIRE_MINUTES` | Token lifetime |
 | `CORS_ORIGINS` | Allowed browser origins as JSON array |
 
-Never commit `.env` or production secrets. The checked-in Compose credentials are for local development only.
-
 ## Error behaviour
 
 - `400` / `409`: business conflict (duplicate account uses 409).
@@ -208,3 +217,5 @@ Never commit `.env` or production secrets. The checked-in Compose credentials ar
 - `204`: successful delete with no response body.
 
 FastAPI's validation errors follow its standard structured `detail` response. Unexpected server errors should be logged and monitored in a deployed environment; do not expose stack traces to clients.
+
+See [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) for design rationale.

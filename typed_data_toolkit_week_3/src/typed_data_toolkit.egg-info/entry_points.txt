@@ -1,0 +1,2 @@
+[console_scripts]
+data-toolkit = data_toolkit.cli:main
