@@ -22,7 +22,7 @@ Table of Contents
 
 ![Demo](./demo_task_manager.jpg)
 
-Overview
+## Overview
 
 The Python Task Manager allows users to create tasks, view their tasks, and mark tasks as completed through a command-line interface.
 
@@ -32,7 +32,7 @@ Tasks are stored in memory, meaning they are lost when the application terminate
 
 This project is intended as a learning exercise rather than a production-ready task management system.
 
-Features
+## Features
 
 - Create tasks with unique IDs.
 - View all tasks.
@@ -45,7 +45,7 @@ Features
 - Test core functionality with pytest.
 - Check code quality and formatting with Ruff.
 
-Technologies
+## Technologies
 
 Technology| Purpose
 Python 3.11+| Core programming language
@@ -56,7 +56,7 @@ Pytest| Automated testing
 Ruff| Linting and formatting
 Git| Version control (optional)
 
-Project Structure
+## Project Structure
 
 task_manager/
 │
@@ -75,7 +75,7 @@ task_manager/
 ├── pyproject.toml
 └── README.md
 
-Module Responsibilities
+## Module Responsibilities
 
 "app/main.py"
 
@@ -121,7 +121,7 @@ Module Responsibilities
 - Configures Ruff.
 - Configures pytest.
 
-Requirements
+## Requirements
 
 Before running the application, ensure you have:
 
@@ -395,7 +395,7 @@ python -m pytest
 
 This checks for common code issues, verifies formatting, and runs the tests.
 
-Learning Objectives
+## Learning Objectives
 
 This project is designed to strengthen the following Python concepts.
 

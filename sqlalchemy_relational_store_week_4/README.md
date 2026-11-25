@@ -22,7 +22,9 @@ An intermediate Python project for learning relational modelling and a maintaina
 - **Order** 1 → many **OrderItem**
 - **Book** 1 → many **OrderItem**
 
-`OrderItem` is an association object between `Order` and `Book`: it stores quantity and the unit price at purchase time. This preserves historical order prices if a book's current price changes.
+`OrderItem` is an association object between `Order` and `Book`: 
+it stores quantity and the unit price at purchase time. 
+This preserves historical order prices if a book's current price changes.
 
 Important constraints:
 - `Book.price >= 0`
@@ -77,7 +79,9 @@ Create the schema and load demo data:
 python -m relational_store.seed
 ```
 
-Place yourself in the directory containing `relational_store/`, then run the command above. The default database is `store.db` in the current working directory. Set `DATABASE_URL` to override it, for example:
+Place yourself in the directory containing `relational_store/`, then run the command above. 
+The default database is `store.db` in the current working directory. 
+Set `DATABASE_URL` to override it, for example:
 
 ```bash
 # macOS/Linux
@@ -122,7 +126,9 @@ with SessionFactory() as session:
 ```
 ![Example Usage](./screenshots/example_usage_sql.jpg)
 
-The service method owns the transaction using `session.begin()`. Do not call `commit()` in each repository method: doing so would make a multi-step operation difficult to roll back as one unit.
+The service method owns the transaction using `session.begin()`.
+ Do not call `commit()` in each repository method: doing so would make a multi-step 
+ operation difficult to roll back as one unit.
 
 ## Architecture
 
@@ -133,7 +139,9 @@ The service method owns the transaction using `session.begin()`. Do not call `co
 - `seed.py`: deterministic demo-data setup.
 - `tests/`: behavior tests using a temporary SQLite database.
 
-This is a small project but in a larger application, repositories will be injected into services or define interfaces for persistence adapters. Here, repositories receive the current session, so the service controls the unit of work.
+This is a small project but in a larger application, repositories will be injected into 
+services or define interfaces for persistence adapters. 
+Here, repositories receive the current session, so the service controls the unit of work.
 
 ## Raw SQLite vs SQLAlchemy
 
@@ -141,7 +149,9 @@ This is a small project but in a larger application, repositories will be inject
 
 ## Migrations with Alembic
 
-`Base.metadata.create_all()` is convenient for local demos and tests, but it does not update an existing schema when models change. For a maintained application, use versioned migrations:
+`Base.metadata.create_all()` is convenient for local demos and tests, but it does not update 
+an existing schema when models change. 
+For a maintained application, versioned migrations would be used such as:
 
 ```bash
 alembic upgrade head
@@ -150,8 +160,6 @@ alembic upgrade head
 alembic downgrade -1
 ```
 
-Before autogenerating a migration, update `DATABASE_URL` in the environment and ensure Alembic can import the model metadata. Review every generated migration; autogeneration is a proposal, not a substitute for review. The included initial migration illustrates the versioned-migration pattern; for a fresh database, either use `create_schema()` for the learning workflow or configure `DATABASE_URL` and run Alembic, rather than mixing both approaches.
-
 ## Transaction behavior
 
 `StoreService.place_order()` performs these steps in one transaction:
@@ -159,6 +167,6 @@ Before autogenerating a migration, update `DATABASE_URL` in the environment and 
 2. Check quantities and available stock.
 3. Decrement stock.
 4. Create the order and line items.
-5. Commit only when the complete operation succeeds.
 
-If any step raises an exception, SQLAlchemy rolls back the whole transaction. The tests verify that insufficient stock does not leave a partial order or reduced stock.
+If any step raises an exception, SQLAlchemy rolls back the whole transaction. 
+The tests verify that insufficient stock does not leave a partial order or reduced stock.

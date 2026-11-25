@@ -26,8 +26,6 @@ The input schema is:
 | `age` | integer | Required; 0–120 inclusive |
 | `country` | string | Required; whitespace normalized and title-cased |
 
-The email check is intentionally pragmatic, not a complete implementation of every email-address standard. It does not verify that a mailbox exists.
-
 ## Requirements
 
 - Python 3.10+
@@ -96,8 +94,6 @@ Example report:
 }
 ```
 
-Numbers above are illustrative; elapsed time depends on hardware and data.
-
 ## Example data
 
 The `data/people.csv` file contains 1,000 sample rows with intentional validation failures and duplicate IDs. The `data/people.json` file contains a smaller equivalent example, including a non-object item to demonstrate invalid JSON-array records.
@@ -142,7 +138,9 @@ Let `n` be the number of input records and `k` the average number of fields per 
 
 ## Error-handling policy
 
-Known input problems (unsupported extension, missing file, malformed JSON) produce a concise error on stderr and exit code `2`. Invalid *records* do not abort the run; they are written to `invalid.json` so a user can repair them. Error codes are intended to be machine-readable.
+Known input problems (unsupported extension, missing file, malformed JSON) produce a concise error on stderr and exit code `2`. 
+Invalid *records* do not abort the run; they are written to `invalid.json` so a user can repair them. 
+Error codes are intended to be machine-readable.
 
 ## Project tree
 

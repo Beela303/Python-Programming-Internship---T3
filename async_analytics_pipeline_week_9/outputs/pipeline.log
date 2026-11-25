@@ -1,0 +1,562 @@
+2026-11-27 04:23:40,518 | WARNING | pipeline.collector | users failed (attempt 1/4): [Errno 11001] getaddrinfo failed; retrying in 1.04s
+2026-11-27 04:23:40,520 | WARNING | pipeline.collector | comments failed (attempt 1/4): [Errno 11001] getaddrinfo failed; retrying in 1.14s
+2026-11-27 04:23:40,554 | WARNING | pipeline.collector | posts failed (attempt 1/4): [Errno 11001] getaddrinfo failed; retrying in 1.19s
+2026-11-27 04:23:41,565 | WARNING | pipeline.collector | users failed (attempt 2/4): [Errno 11001] getaddrinfo failed; retrying in 2.13s
+2026-11-27 04:23:41,705 | WARNING | pipeline.collector | comments failed (attempt 2/4): [Errno 11001] getaddrinfo failed; retrying in 2.08s
+2026-11-27 04:23:41,752 | WARNING | pipeline.collector | posts failed (attempt 2/4): [Errno 11001] getaddrinfo failed; retrying in 2.14s
+2026-11-27 04:23:43,705 | WARNING | pipeline.collector | users failed (attempt 3/4): [Errno 11001] getaddrinfo failed; retrying in 4.13s
+2026-11-27 04:23:43,799 | WARNING | pipeline.collector | comments failed (attempt 3/4): [Errno 11001] getaddrinfo failed; retrying in 4.17s
+2026-11-27 04:23:43,909 | WARNING | pipeline.collector | posts failed (attempt 3/4): [Errno 11001] getaddrinfo failed; retrying in 4.16s
+2026-11-27 04:23:48,097 | ERROR | pipeline.collector | Collection failed for posts
+Traceback (most recent call last):
+  File "C:\Users\user\python_prog_int\async_analytics_pipeline_week_9\venv\Lib\site-packages\httpx\_transports\default.py", line 101, in map_httpcore_exceptions
+    yield
+  File "C:\Users\user\python_prog_int\async_analytics_pipeline_week_9\venv\Lib\site-packages\httpx\_transports\default.py", line 394, in handle_async_request
+    resp = await self._pool.handle_async_request(req)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\python_prog_int\async_analytics_pipeline_week_9\venv\Lib\site-packages\httpcore\_async\connection_pool.py", line 256, in handle_async_request
+    raise exc from None
+  File "C:\Users\user\python_prog_int\async_analytics_pipeline_week_9\venv\Lib\site-packages\httpcore\_async\connection_pool.py", line 236, in handle_async_request
+    response = await connection.handle_async_request(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        pool_request.request
+        ^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\user\python_prog_int\async_analytics_pipeline_week_9\venv\Lib\site-packages\httpcore\_async\connection.py", line 101, in handle_async_request
+    raise exc
+  File "C:\Users\user\python_prog_int\async_analytics_pipeline_week_9\venv\Lib\site-packages\httpcore\_async\connection.py", line 78, in handle_async_request
+    stream = await self._connect(request)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\python_prog_int\async_analytics_pipeline_week_9\venv\Lib\site-packages\httpcore\_async\connection.py", line 124, in _connect
+    stream = await self._network_backend.connect_tcp(**kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\python_prog_int\async_analytics_pipeline_week_9\venv\Lib\site-packages\httpcore\_backends\auto.py", line 31, in connect_tcp
+    return await self._backend.connect_tcp(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<5 lines>...
+    )
+    ^
+  File "C:\Users\user\python_prog_int\async_analytics_pipeline_week_9\venv\Lib\site-packages\httpcore\_backends\anyio.py", line 113, in connect_tcp
+    with map_exceptions(exc_map):
+         ~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\contextlib.py", line 162, in __exit__
+    self.gen.throw(value)
+    ~~~~~~~~~~~~~~^^^^^^^
+  File "C:\Users\user\python_prog_int\async_analytics_pipeline_week_9\venv\Lib\site-packages\httpcore\_exceptions.py", line 14, in map_exceptions
+    raise to_exc(exc) from exc
+httpcore.ConnectError: [Errno 11001] getaddrinfo failed
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\user\python_prog_int\async_analytics_pipeline_week_9\pipeline\collector.py", line 53, in fetch_endpoint
+    raise error
+  File "C:\Users\user\python_prog_int\async_analytics_pipeline_week_9\pipeline\collector.py", line 34, in fetch_endpoint
+    response = await client.get(path)
+               ^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\python_prog_int\async_analytics_pipeline_week_9\venv\Lib\site-packages\httpx\_client.py", line 1768, in get
+    return await self.request(
+           ^^^^^^^^^^^^^^^^^^^
+    ...<9 lines>...
+    )
+    ^
+  File "C:\Users\user\python_prog_int\async_analytics_pipeline_week_9\venv\Lib\site-packages\httpx\_client.py", line 1540, in request
+    return await self.send(request, auth=auth, follow_redirects=follow_redirects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\python_prog_int\async_analytics_pipeline_week_9\venv\Lib\site-packages\httpx\_client.py", line 1629, in send
+    response = await self._send_handling_auth(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<4 lines>...
+    )
+    ^
+  File "C:\Users\user\python_prog_int\async_analytics_pipeline_week_9\venv\Lib\site-packages\httpx\_client.py", line 1657, in _send_handling_auth
+    response = await self._send_handling_redirects(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+    )
+    ^
+  File "C:\Users\user\python_prog_int\async_analytics_pipeline_week_9\venv\Lib\site-packages\httpx\_client.py", line 1694, in _send_handling_redirects
+    response = await self._send_single_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\python_prog_int\async_analytics_pipeline_week_9\venv\Lib\site-packages\httpx\_client.py", line 1730, in _send_single_request
+    response = await transport.handle_async_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\python_prog_int\async_analytics_pipeline_week_9\venv\Lib\site-packages\httpx\_transports\default.py", line 393, in handle_async_request
+    with map_httpcore_exceptions():
+         ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\contextlib.py", line 162, in __exit__
+    self.gen.throw(value)
+    ~~~~~~~~~~~~~~^^^^^^^
+  File "C:\Users\user\python_prog_int\async_analytics_pipeline_week_9\venv\Lib\site-packages\httpx\_transports\default.py", line 118, in map_httpcore_exceptions
+    raise mapped_exc(message) from exc
+httpx.ConnectError: [Errno 11001] getaddrinfo failed
+2026-11-27 04:23:48,207 | ERROR | pipeline.collector | Collection failed for users
+Traceback (most recent call last):
+  File "C:\Users\user\python_prog_int\async_analytics_pipeline_week_9\venv\Lib\site-packages\httpx\_transports\default.py", line 101, in map_httpcore_exceptions
+    yield
+  File "C:\Users\user\python_prog_int\async_analytics_pipeline_week_9\venv\Lib\site-packages\httpx\_transports\default.py", line 394, in handle_async_request
+    resp = await self._pool.handle_async_request(req)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\python_prog_int\async_analytics_pipeline_week_9\venv\Lib\site-packages\httpcore\_async\connection_pool.py", line 256, in handle_async_request
+    raise exc from None
+  File "C:\Users\user\python_prog_int\async_analytics_pipeline_week_9\venv\Lib\site-packages\httpcore\_async\connection_pool.py", line 236, in handle_async_request
+    response = await connection.handle_async_request(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        pool_request.request
+        ^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\user\python_prog_int\async_analytics_pipeline_week_9\venv\Lib\site-packages\httpcore\_async\connection.py", line 101, in handle_async_request
+    raise exc
+  File "C:\Users\user\python_prog_int\async_analytics_pipeline_week_9\venv\Lib\site-packages\httpcore\_async\connection.py", line 78, in handle_async_request
+    stream = await self._connect(request)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\python_prog_int\async_analytics_pipeline_week_9\venv\Lib\site-packages\httpcore\_async\connection.py", line 124, in _connect
+    stream = await self._network_backend.connect_tcp(**kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\python_prog_int\async_analytics_pipeline_week_9\venv\Lib\site-packages\httpcore\_backends\auto.py", line 31, in connect_tcp
+    return await self._backend.connect_tcp(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<5 lines>...
+    )
+    ^
+  File "C:\Users\user\python_prog_int\async_analytics_pipeline_week_9\venv\Lib\site-packages\httpcore\_backends\anyio.py", line 113, in connect_tcp
+    with map_exceptions(exc_map):
+         ~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\contextlib.py", line 162, in __exit__
+    self.gen.throw(value)
+    ~~~~~~~~~~~~~~^^^^^^^
+  File "C:\Users\user\python_prog_int\async_analytics_pipeline_week_9\venv\Lib\site-packages\httpcore\_exceptions.py", line 14, in map_exceptions
+    raise to_exc(exc) from exc
+httpcore.ConnectError: [Errno 11001] getaddrinfo failed
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\user\python_prog_int\async_analytics_pipeline_week_9\pipeline\collector.py", line 53, in fetch_endpoint
+    raise error
+  File "C:\Users\user\python_prog_int\async_analytics_pipeline_week_9\pipeline\collector.py", line 34, in fetch_endpoint
+    response = await client.get(path)
+               ^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\python_prog_int\async_analytics_pipeline_week_9\venv\Lib\site-packages\httpx\_client.py", line 1768, in get
+    return await self.request(
+           ^^^^^^^^^^^^^^^^^^^
+    ...<9 lines>...
+    )
+    ^
+  File "C:\Users\user\python_prog_int\async_analytics_pipeline_week_9\venv\Lib\site-packages\httpx\_client.py", line 1540, in request
+    return await self.send(request, auth=auth, follow_redirects=follow_redirects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\python_prog_int\async_analytics_pipeline_week_9\venv\Lib\site-packages\httpx\_client.py", line 1629, in send
+    response = await self._send_handling_auth(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<4 lines>...
+    )
+    ^
+  File "C:\Users\user\python_prog_int\async_analytics_pipeline_week_9\venv\Lib\site-packages\httpx\_client.py", line 1657, in _send_handling_auth
+    response = await self._send_handling_redirects(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+    )
+    ^
+  File "C:\Users\user\python_prog_int\async_analytics_pipeline_week_9\venv\Lib\site-packages\httpx\_client.py", line 1694, in _send_handling_redirects
+    response = await self._send_single_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\python_prog_int\async_analytics_pipeline_week_9\venv\Lib\site-packages\httpx\_client.py", line 1730, in _send_single_request
+    response = await transport.handle_async_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\python_prog_int\async_analytics_pipeline_week_9\venv\Lib\site-packages\httpx\_transports\default.py", line 393, in handle_async_request
+    with map_httpcore_exceptions():
+         ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\contextlib.py", line 162, in __exit__
+    self.gen.throw(value)
+    ~~~~~~~~~~~~~~^^^^^^^
+  File "C:\Users\user\python_prog_int\async_analytics_pipeline_week_9\venv\Lib\site-packages\httpx\_transports\default.py", line 118, in map_httpcore_exceptions
+    raise mapped_exc(message) from exc
+httpx.ConnectError: [Errno 11001] getaddrinfo failed
+2026-11-27 04:23:48,214 | ERROR | pipeline.collector | Collection failed for comments
+Traceback (most recent call last):
+  File "C:\Users\user\python_prog_int\async_analytics_pipeline_week_9\venv\Lib\site-packages\httpx\_transports\default.py", line 101, in map_httpcore_exceptions
+    yield
+  File "C:\Users\user\python_prog_int\async_analytics_pipeline_week_9\venv\Lib\site-packages\httpx\_transports\default.py", line 394, in handle_async_request
+    resp = await self._pool.handle_async_request(req)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\python_prog_int\async_analytics_pipeline_week_9\venv\Lib\site-packages\httpcore\_async\connection_pool.py", line 256, in handle_async_request
+    raise exc from None
+  File "C:\Users\user\python_prog_int\async_analytics_pipeline_week_9\venv\Lib\site-packages\httpcore\_async\connection_pool.py", line 236, in handle_async_request
+    response = await connection.handle_async_request(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        pool_request.request
+        ^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\user\python_prog_int\async_analytics_pipeline_week_9\venv\Lib\site-packages\httpcore\_async\connection.py", line 101, in handle_async_request
+    raise exc
+  File "C:\Users\user\python_prog_int\async_analytics_pipeline_week_9\venv\Lib\site-packages\httpcore\_async\connection.py", line 78, in handle_async_request
+    stream = await self._connect(request)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\python_prog_int\async_analytics_pipeline_week_9\venv\Lib\site-packages\httpcore\_async\connection.py", line 124, in _connect
+    stream = await self._network_backend.connect_tcp(**kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\python_prog_int\async_analytics_pipeline_week_9\venv\Lib\site-packages\httpcore\_backends\auto.py", line 31, in connect_tcp
+    return await self._backend.connect_tcp(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<5 lines>...
+    )
+    ^
+  File "C:\Users\user\python_prog_int\async_analytics_pipeline_week_9\venv\Lib\site-packages\httpcore\_backends\anyio.py", line 113, in connect_tcp
+    with map_exceptions(exc_map):
+         ~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\contextlib.py", line 162, in __exit__
+    self.gen.throw(value)
+    ~~~~~~~~~~~~~~^^^^^^^
+  File "C:\Users\user\python_prog_int\async_analytics_pipeline_week_9\venv\Lib\site-packages\httpcore\_exceptions.py", line 14, in map_exceptions
+    raise to_exc(exc) from exc
+httpcore.ConnectError: [Errno 11001] getaddrinfo failed
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\user\python_prog_int\async_analytics_pipeline_week_9\pipeline\collector.py", line 53, in fetch_endpoint
+    raise error
+  File "C:\Users\user\python_prog_int\async_analytics_pipeline_week_9\pipeline\collector.py", line 34, in fetch_endpoint
+    response = await client.get(path)
+               ^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\python_prog_int\async_analytics_pipeline_week_9\venv\Lib\site-packages\httpx\_client.py", line 1768, in get
+    return await self.request(
+           ^^^^^^^^^^^^^^^^^^^
+    ...<9 lines>...
+    )
+    ^
+  File "C:\Users\user\python_prog_int\async_analytics_pipeline_week_9\venv\Lib\site-packages\httpx\_client.py", line 1540, in request
+    return await self.send(request, auth=auth, follow_redirects=follow_redirects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\python_prog_int\async_analytics_pipeline_week_9\venv\Lib\site-packages\httpx\_client.py", line 1629, in send
+    response = await self._send_handling_auth(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<4 lines>...
+    )
+    ^
+  File "C:\Users\user\python_prog_int\async_analytics_pipeline_week_9\venv\Lib\site-packages\httpx\_client.py", line 1657, in _send_handling_auth
+    response = await self._send_handling_redirects(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+    )
+    ^
+  File "C:\Users\user\python_prog_int\async_analytics_pipeline_week_9\venv\Lib\site-packages\httpx\_client.py", line 1694, in _send_handling_redirects
+    response = await self._send_single_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\python_prog_int\async_analytics_pipeline_week_9\venv\Lib\site-packages\httpx\_client.py", line 1730, in _send_single_request
+    response = await transport.handle_async_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\python_prog_int\async_analytics_pipeline_week_9\venv\Lib\site-packages\httpx\_transports\default.py", line 393, in handle_async_request
+    with map_httpcore_exceptions():
+         ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\contextlib.py", line 162, in __exit__
+    self.gen.throw(value)
+    ~~~~~~~~~~~~~~^^^^^^^
+  File "C:\Users\user\python_prog_int\async_analytics_pipeline_week_9\venv\Lib\site-packages\httpx\_transports\default.py", line 118, in map_httpcore_exceptions
+    raise mapped_exc(message) from exc
+httpx.ConnectError: [Errno 11001] getaddrinfo failed
+2026-11-27 04:23:48,230 | INFO | pipeline | Collection stage finished in 8.735s
+2026-11-27 04:23:48,231 | INFO | pipeline | Validation accepted 0 records and rejected 0
+2026-11-27 04:23:48,795 | INFO | pipeline | Run 1c161acb-f8c1-487e-8399-8985da8a698a completed in 9.295s
+2026-11-27 04:23:48,796 | INFO | pipeline | Reports and database saved to C:\Users\user\python_prog_int\async_analytics_pipeline_week_9\outputs
+2026-11-27 04:23:48,842 | ERROR | pipeline | No usable records collected
+2026-11-27 04:23:57,809 | INFO | httpx | HTTP Request: GET https://jsonplaceholder.typicode.com/users "HTTP/1.1 200 OK"
+2026-11-27 04:23:57,813 | INFO | pipeline.collector | Fetched 10 records from users
+2026-11-27 04:23:58,043 | INFO | httpx | HTTP Request: GET https://jsonplaceholder.typicode.com/posts "HTTP/1.1 200 OK"
+2026-11-27 04:23:58,056 | INFO | pipeline.collector | Fetched 100 records from posts
+2026-11-27 04:23:58,057 | INFO | httpx | HTTP Request: GET https://jsonplaceholder.typicode.com/comments "HTTP/1.1 200 OK"
+2026-11-27 04:23:58,579 | INFO | pipeline.collector | Fetched 500 records from comments
+2026-11-27 04:23:58,582 | INFO | pipeline | Collection stage finished in 2.033s
+2026-11-27 04:23:58,585 | INFO | pipeline | Validation accepted 610 records and rejected 0
+2026-11-27 04:23:58,796 | INFO | pipeline | Run 7a74814b-e18a-4f1f-a3ef-a4a8905d9b73 completed in 2.244s
+2026-11-27 04:23:58,796 | INFO | pipeline | Reports and database saved to C:\Users\user\python_prog_int\async_analytics_pipeline_week_9\outputs
+2026-11-27 04:25:46,075 | INFO | httpx | HTTP Request: GET https://jsonplaceholder.typicode.com/posts "HTTP/1.1 200 OK"
+2026-11-27 04:25:46,081 | INFO | pipeline.collector | Fetched 100 records from posts
+2026-11-27 04:25:46,083 | INFO | httpx | HTTP Request: GET https://jsonplaceholder.typicode.com/comments "HTTP/1.1 200 OK"
+2026-11-27 04:25:46,100 | INFO | httpx | HTTP Request: GET https://jsonplaceholder.typicode.com/users "HTTP/1.1 200 OK"
+2026-11-27 04:25:46,107 | INFO | pipeline.collector | Fetched 500 records from comments
+2026-11-27 04:25:46,109 | INFO | pipeline.collector | Fetched 10 records from users
+2026-11-27 04:25:46,112 | INFO | pipeline | Collection stage finished in 1.305s
+2026-11-27 04:25:46,116 | INFO | pipeline | Validation accepted 610 records and rejected 0
+2026-11-27 04:25:46,445 | INFO | pipeline | Run bd84684d-fa3e-4609-95e1-957df6a687b9 completed in 1.636s
+2026-11-27 04:25:46,446 | INFO | pipeline | Reports and database saved to C:\Users\user\python_prog_int\async_analytics_pipeline_week_9\outputs
+2026-11-27 04:39:48,168 | WARNING | pipeline.collector | comments failed (attempt 1/4): [Errno 11001] getaddrinfo failed; retrying in 1.17s
+2026-11-27 04:39:48,170 | WARNING | pipeline.collector | users failed (attempt 1/4): [Errno 11001] getaddrinfo failed; retrying in 1.17s
+2026-11-27 04:39:48,171 | WARNING | pipeline.collector | posts failed (attempt 1/4): [Errno 11001] getaddrinfo failed; retrying in 1.18s
+2026-11-27 04:39:49,345 | WARNING | pipeline.collector | users failed (attempt 2/4): [Errno 11001] getaddrinfo failed; retrying in 2.09s
+2026-11-27 04:39:49,347 | WARNING | pipeline.collector | comments failed (attempt 2/4): [Errno 11001] getaddrinfo failed; retrying in 2.14s
+2026-11-27 04:39:49,374 | WARNING | pipeline.collector | posts failed (attempt 2/4): [Errno 11001] getaddrinfo failed; retrying in 2.01s
+2026-11-27 04:39:51,408 | WARNING | pipeline.collector | posts failed (attempt 3/4): [Errno 11001] getaddrinfo failed; retrying in 4.17s
+2026-11-27 04:39:51,455 | WARNING | pipeline.collector | users failed (attempt 3/4): [Errno 11001] getaddrinfo failed; retrying in 4.01s
+2026-11-27 04:39:51,508 | WARNING | pipeline.collector | comments failed (attempt 3/4): [Errno 11001] getaddrinfo failed; retrying in 4.02s
+2026-11-27 04:39:55,595 | ERROR | pipeline.collector | Collection failed for posts
+Traceback (most recent call last):
+  File "C:\Users\user\python_prog_int\async_analytics_pipeline_week_9\venv\Lib\site-packages\httpx\_transports\default.py", line 101, in map_httpcore_exceptions
+    yield
+  File "C:\Users\user\python_prog_int\async_analytics_pipeline_week_9\venv\Lib\site-packages\httpx\_transports\default.py", line 394, in handle_async_request
+    resp = await self._pool.handle_async_request(req)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\python_prog_int\async_analytics_pipeline_week_9\venv\Lib\site-packages\httpcore\_async\connection_pool.py", line 256, in handle_async_request
+    raise exc from None
+  File "C:\Users\user\python_prog_int\async_analytics_pipeline_week_9\venv\Lib\site-packages\httpcore\_async\connection_pool.py", line 236, in handle_async_request
+    response = await connection.handle_async_request(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        pool_request.request
+        ^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\user\python_prog_int\async_analytics_pipeline_week_9\venv\Lib\site-packages\httpcore\_async\connection.py", line 101, in handle_async_request
+    raise exc
+  File "C:\Users\user\python_prog_int\async_analytics_pipeline_week_9\venv\Lib\site-packages\httpcore\_async\connection.py", line 78, in handle_async_request
+    stream = await self._connect(request)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\python_prog_int\async_analytics_pipeline_week_9\venv\Lib\site-packages\httpcore\_async\connection.py", line 124, in _connect
+    stream = await self._network_backend.connect_tcp(**kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\python_prog_int\async_analytics_pipeline_week_9\venv\Lib\site-packages\httpcore\_backends\auto.py", line 31, in connect_tcp
+    return await self._backend.connect_tcp(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<5 lines>...
+    )
+    ^
+  File "C:\Users\user\python_prog_int\async_analytics_pipeline_week_9\venv\Lib\site-packages\httpcore\_backends\anyio.py", line 113, in connect_tcp
+    with map_exceptions(exc_map):
+         ~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\contextlib.py", line 162, in __exit__
+    self.gen.throw(value)
+    ~~~~~~~~~~~~~~^^^^^^^
+  File "C:\Users\user\python_prog_int\async_analytics_pipeline_week_9\venv\Lib\site-packages\httpcore\_exceptions.py", line 14, in map_exceptions
+    raise to_exc(exc) from exc
+httpcore.ConnectError: [Errno 11001] getaddrinfo failed
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\user\python_prog_int\async_analytics_pipeline_week_9\pipeline\collector.py", line 53, in fetch_endpoint
+    raise error
+  File "C:\Users\user\python_prog_int\async_analytics_pipeline_week_9\pipeline\collector.py", line 34, in fetch_endpoint
+    response = await client.get(path)
+               ^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\python_prog_int\async_analytics_pipeline_week_9\venv\Lib\site-packages\httpx\_client.py", line 1768, in get
+    return await self.request(
+           ^^^^^^^^^^^^^^^^^^^
+    ...<9 lines>...
+    )
+    ^
+  File "C:\Users\user\python_prog_int\async_analytics_pipeline_week_9\venv\Lib\site-packages\httpx\_client.py", line 1540, in request
+    return await self.send(request, auth=auth, follow_redirects=follow_redirects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\python_prog_int\async_analytics_pipeline_week_9\venv\Lib\site-packages\httpx\_client.py", line 1629, in send
+    response = await self._send_handling_auth(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<4 lines>...
+    )
+    ^
+  File "C:\Users\user\python_prog_int\async_analytics_pipeline_week_9\venv\Lib\site-packages\httpx\_client.py", line 1657, in _send_handling_auth
+    response = await self._send_handling_redirects(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+    )
+    ^
+  File "C:\Users\user\python_prog_int\async_analytics_pipeline_week_9\venv\Lib\site-packages\httpx\_client.py", line 1694, in _send_handling_redirects
+    response = await self._send_single_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\python_prog_int\async_analytics_pipeline_week_9\venv\Lib\site-packages\httpx\_client.py", line 1730, in _send_single_request
+    response = await transport.handle_async_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\python_prog_int\async_analytics_pipeline_week_9\venv\Lib\site-packages\httpx\_transports\default.py", line 393, in handle_async_request
+    with map_httpcore_exceptions():
+         ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\contextlib.py", line 162, in __exit__
+    self.gen.throw(value)
+    ~~~~~~~~~~~~~~^^^^^^^
+  File "C:\Users\user\python_prog_int\async_analytics_pipeline_week_9\venv\Lib\site-packages\httpx\_transports\default.py", line 118, in map_httpcore_exceptions
+    raise mapped_exc(message) from exc
+httpx.ConnectError: [Errno 11001] getaddrinfo failed
+2026-11-27 04:39:55,607 | ERROR | pipeline.collector | Collection failed for users
+Traceback (most recent call last):
+  File "C:\Users\user\python_prog_int\async_analytics_pipeline_week_9\venv\Lib\site-packages\httpx\_transports\default.py", line 101, in map_httpcore_exceptions
+    yield
+  File "C:\Users\user\python_prog_int\async_analytics_pipeline_week_9\venv\Lib\site-packages\httpx\_transports\default.py", line 394, in handle_async_request
+    resp = await self._pool.handle_async_request(req)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\python_prog_int\async_analytics_pipeline_week_9\venv\Lib\site-packages\httpcore\_async\connection_pool.py", line 256, in handle_async_request
+    raise exc from None
+  File "C:\Users\user\python_prog_int\async_analytics_pipeline_week_9\venv\Lib\site-packages\httpcore\_async\connection_pool.py", line 236, in handle_async_request
+    response = await connection.handle_async_request(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        pool_request.request
+        ^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\user\python_prog_int\async_analytics_pipeline_week_9\venv\Lib\site-packages\httpcore\_async\connection.py", line 101, in handle_async_request
+    raise exc
+  File "C:\Users\user\python_prog_int\async_analytics_pipeline_week_9\venv\Lib\site-packages\httpcore\_async\connection.py", line 78, in handle_async_request
+    stream = await self._connect(request)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\python_prog_int\async_analytics_pipeline_week_9\venv\Lib\site-packages\httpcore\_async\connection.py", line 124, in _connect
+    stream = await self._network_backend.connect_tcp(**kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\python_prog_int\async_analytics_pipeline_week_9\venv\Lib\site-packages\httpcore\_backends\auto.py", line 31, in connect_tcp
+    return await self._backend.connect_tcp(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<5 lines>...
+    )
+    ^
+  File "C:\Users\user\python_prog_int\async_analytics_pipeline_week_9\venv\Lib\site-packages\httpcore\_backends\anyio.py", line 113, in connect_tcp
+    with map_exceptions(exc_map):
+         ~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\contextlib.py", line 162, in __exit__
+    self.gen.throw(value)
+    ~~~~~~~~~~~~~~^^^^^^^
+  File "C:\Users\user\python_prog_int\async_analytics_pipeline_week_9\venv\Lib\site-packages\httpcore\_exceptions.py", line 14, in map_exceptions
+    raise to_exc(exc) from exc
+httpcore.ConnectError: [Errno 11001] getaddrinfo failed
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\user\python_prog_int\async_analytics_pipeline_week_9\pipeline\collector.py", line 53, in fetch_endpoint
+    raise error
+  File "C:\Users\user\python_prog_int\async_analytics_pipeline_week_9\pipeline\collector.py", line 34, in fetch_endpoint
+    response = await client.get(path)
+               ^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\python_prog_int\async_analytics_pipeline_week_9\venv\Lib\site-packages\httpx\_client.py", line 1768, in get
+    return await self.request(
+           ^^^^^^^^^^^^^^^^^^^
+    ...<9 lines>...
+    )
+    ^
+  File "C:\Users\user\python_prog_int\async_analytics_pipeline_week_9\venv\Lib\site-packages\httpx\_client.py", line 1540, in request
+    return await self.send(request, auth=auth, follow_redirects=follow_redirects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\python_prog_int\async_analytics_pipeline_week_9\venv\Lib\site-packages\httpx\_client.py", line 1629, in send
+    response = await self._send_handling_auth(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<4 lines>...
+    )
+    ^
+  File "C:\Users\user\python_prog_int\async_analytics_pipeline_week_9\venv\Lib\site-packages\httpx\_client.py", line 1657, in _send_handling_auth
+    response = await self._send_handling_redirects(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+    )
+    ^
+  File "C:\Users\user\python_prog_int\async_analytics_pipeline_week_9\venv\Lib\site-packages\httpx\_client.py", line 1694, in _send_handling_redirects
+    response = await self._send_single_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\python_prog_int\async_analytics_pipeline_week_9\venv\Lib\site-packages\httpx\_client.py", line 1730, in _send_single_request
+    response = await transport.handle_async_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\python_prog_int\async_analytics_pipeline_week_9\venv\Lib\site-packages\httpx\_transports\default.py", line 393, in handle_async_request
+    with map_httpcore_exceptions():
+         ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\contextlib.py", line 162, in __exit__
+    self.gen.throw(value)
+    ~~~~~~~~~~~~~~^^^^^^^
+  File "C:\Users\user\python_prog_int\async_analytics_pipeline_week_9\venv\Lib\site-packages\httpx\_transports\default.py", line 118, in map_httpcore_exceptions
+    raise mapped_exc(message) from exc
+httpx.ConnectError: [Errno 11001] getaddrinfo failed
+2026-11-27 04:39:55,615 | ERROR | pipeline.collector | Collection failed for comments
+Traceback (most recent call last):
+  File "C:\Users\user\python_prog_int\async_analytics_pipeline_week_9\venv\Lib\site-packages\httpx\_transports\default.py", line 101, in map_httpcore_exceptions
+    yield
+  File "C:\Users\user\python_prog_int\async_analytics_pipeline_week_9\venv\Lib\site-packages\httpx\_transports\default.py", line 394, in handle_async_request
+    resp = await self._pool.handle_async_request(req)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\python_prog_int\async_analytics_pipeline_week_9\venv\Lib\site-packages\httpcore\_async\connection_pool.py", line 256, in handle_async_request
+    raise exc from None
+  File "C:\Users\user\python_prog_int\async_analytics_pipeline_week_9\venv\Lib\site-packages\httpcore\_async\connection_pool.py", line 236, in handle_async_request
+    response = await connection.handle_async_request(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        pool_request.request
+        ^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\user\python_prog_int\async_analytics_pipeline_week_9\venv\Lib\site-packages\httpcore\_async\connection.py", line 101, in handle_async_request
+    raise exc
+  File "C:\Users\user\python_prog_int\async_analytics_pipeline_week_9\venv\Lib\site-packages\httpcore\_async\connection.py", line 78, in handle_async_request
+    stream = await self._connect(request)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\python_prog_int\async_analytics_pipeline_week_9\venv\Lib\site-packages\httpcore\_async\connection.py", line 124, in _connect
+    stream = await self._network_backend.connect_tcp(**kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\python_prog_int\async_analytics_pipeline_week_9\venv\Lib\site-packages\httpcore\_backends\auto.py", line 31, in connect_tcp
+    return await self._backend.connect_tcp(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<5 lines>...
+    )
+    ^
+  File "C:\Users\user\python_prog_int\async_analytics_pipeline_week_9\venv\Lib\site-packages\httpcore\_backends\anyio.py", line 113, in connect_tcp
+    with map_exceptions(exc_map):
+         ~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\contextlib.py", line 162, in __exit__
+    self.gen.throw(value)
+    ~~~~~~~~~~~~~~^^^^^^^
+  File "C:\Users\user\python_prog_int\async_analytics_pipeline_week_9\venv\Lib\site-packages\httpcore\_exceptions.py", line 14, in map_exceptions
+    raise to_exc(exc) from exc
+httpcore.ConnectError: [Errno 11001] getaddrinfo failed
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\user\python_prog_int\async_analytics_pipeline_week_9\pipeline\collector.py", line 53, in fetch_endpoint
+    raise error
+  File "C:\Users\user\python_prog_int\async_analytics_pipeline_week_9\pipeline\collector.py", line 34, in fetch_endpoint
+    response = await client.get(path)
+               ^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\python_prog_int\async_analytics_pipeline_week_9\venv\Lib\site-packages\httpx\_client.py", line 1768, in get
+    return await self.request(
+           ^^^^^^^^^^^^^^^^^^^
+    ...<9 lines>...
+    )
+    ^
+  File "C:\Users\user\python_prog_int\async_analytics_pipeline_week_9\venv\Lib\site-packages\httpx\_client.py", line 1540, in request
+    return await self.send(request, auth=auth, follow_redirects=follow_redirects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\python_prog_int\async_analytics_pipeline_week_9\venv\Lib\site-packages\httpx\_client.py", line 1629, in send
+    response = await self._send_handling_auth(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<4 lines>...
+    )
+    ^
+  File "C:\Users\user\python_prog_int\async_analytics_pipeline_week_9\venv\Lib\site-packages\httpx\_client.py", line 1657, in _send_handling_auth
+    response = await self._send_handling_redirects(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+    )
+    ^
+  File "C:\Users\user\python_prog_int\async_analytics_pipeline_week_9\venv\Lib\site-packages\httpx\_client.py", line 1694, in _send_handling_redirects
+    response = await self._send_single_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\python_prog_int\async_analytics_pipeline_week_9\venv\Lib\site-packages\httpx\_client.py", line 1730, in _send_single_request
+    response = await transport.handle_async_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\python_prog_int\async_analytics_pipeline_week_9\venv\Lib\site-packages\httpx\_transports\default.py", line 393, in handle_async_request
+    with map_httpcore_exceptions():
+         ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\user\AppData\Local\Programs\Python\Python313\Lib\contextlib.py", line 162, in __exit__
+    self.gen.throw(value)
+    ~~~~~~~~~~~~~~^^^^^^^
+  File "C:\Users\user\python_prog_int\async_analytics_pipeline_week_9\venv\Lib\site-packages\httpx\_transports\default.py", line 118, in map_httpcore_exceptions
+    raise mapped_exc(message) from exc
+httpx.ConnectError: [Errno 11001] getaddrinfo failed
+2026-11-27 04:39:55,624 | INFO | pipeline | Collection stage finished in 8.359s
+2026-11-27 04:39:55,625 | INFO | pipeline | Validation accepted 0 records and rejected 0
+2026-11-27 04:39:55,769 | INFO | pipeline | Run 061c0de2-e70b-4192-8c2d-fda2cfa30a73 completed in 8.500s
+2026-11-27 04:39:55,769 | INFO | pipeline | Reports and database saved to C:\Users\user\python_prog_int\async_analytics_pipeline_week_9\outputs
+2026-11-27 04:39:55,773 | ERROR | pipeline | No usable records collected
+2026-11-27 04:40:05,721 | INFO | httpx | HTTP Request: GET https://jsonplaceholder.typicode.com/users "HTTP/1.1 200 OK"
+2026-11-27 04:40:05,725 | INFO | pipeline.collector | Fetched 10 records from users
+2026-11-27 04:40:05,761 | INFO | httpx | HTTP Request: GET https://jsonplaceholder.typicode.com/comments "HTTP/1.1 200 OK"
+2026-11-27 04:40:05,763 | INFO | httpx | HTTP Request: GET https://jsonplaceholder.typicode.com/posts "HTTP/1.1 200 OK"
+2026-11-27 04:40:05,769 | INFO | pipeline.collector | Fetched 100 records from posts
+2026-11-27 04:40:05,786 | INFO | pipeline.collector | Fetched 500 records from comments
+2026-11-27 04:40:05,788 | INFO | pipeline | Collection stage finished in 1.930s
+2026-11-27 04:40:05,790 | INFO | pipeline | Validation accepted 210 records and rejected 0
+2026-11-27 04:40:06,056 | INFO | pipeline | Run 03e21d15-6154-4423-bba1-328eb295fe2c completed in 2.195s
+2026-11-27 04:40:06,057 | INFO | pipeline | Reports and database saved to C:\Users\user\python_prog_int\async_analytics_pipeline_week_9\outputs

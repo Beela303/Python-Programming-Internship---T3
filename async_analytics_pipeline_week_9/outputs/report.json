@@ -1,0 +1,144 @@
+{
+  "run_id": "03e21d15-6154-4423-bba1-328eb295fe2c",
+  "created_at": "2026-11-27T03:40:03.858801+00:00",
+  "configuration": {
+    "concurrency": 3,
+    "timeout": 10.0,
+    "retries": 3,
+    "limit": 100
+  },
+  "analytics": {
+    "record_counts": {
+      "posts": 100,
+      "users": 10,
+      "comments": 100
+    },
+    "unique_post_authors": 10,
+    "posts_per_user": {
+      "1": 10,
+      "2": 10,
+      "3": 10,
+      "4": 10,
+      "5": 10,
+      "6": 10,
+      "7": 10,
+      "8": 10,
+      "9": 10,
+      "10": 10
+    },
+    "comments_per_post": {
+      "1": 5,
+      "2": 5,
+      "3": 5,
+      "4": 5,
+      "5": 5,
+      "6": 5,
+      "7": 5,
+      "8": 5,
+      "9": 5,
+      "10": 5,
+      "11": 5,
+      "12": 5,
+      "13": 5,
+      "14": 5,
+      "15": 5,
+      "16": 5,
+      "17": 5,
+      "18": 5,
+      "19": 5,
+      "20": 5
+    },
+    "top_users": [
+      {
+        "user_id": 1,
+        "name": "Leanne Graham",
+        "posts": 10
+      },
+      {
+        "user_id": 2,
+        "name": "Ervin Howell",
+        "posts": 10
+      },
+      {
+        "user_id": 3,
+        "name": "Clementine Bauch",
+        "posts": 10
+      },
+      {
+        "user_id": 4,
+        "name": "Patricia Lebsack",
+        "posts": 10
+      },
+      {
+        "user_id": 5,
+        "name": "Chelsey Dietrich",
+        "posts": 10
+      }
+    ],
+    "user_activity": [
+      {
+        "user_id": 1,
+        "name": "Leanne Graham",
+        "posts": 10
+      },
+      {
+        "user_id": 2,
+        "name": "Ervin Howell",
+        "posts": 10
+      },
+      {
+        "user_id": 3,
+        "name": "Clementine Bauch",
+        "posts": 10
+      },
+      {
+        "user_id": 4,
+        "name": "Patricia Lebsack",
+        "posts": 10
+      },
+      {
+        "user_id": 5,
+        "name": "Chelsey Dietrich",
+        "posts": 10
+      },
+      {
+        "user_id": 6,
+        "name": "Mrs. Dennis Schulist",
+        "posts": 10
+      },
+      {
+        "user_id": 7,
+        "name": "Kurtis Weissnat",
+        "posts": 10
+      },
+      {
+        "user_id": 8,
+        "name": "Nicholas Runolfsdottir V",
+        "posts": 10
+      },
+      {
+        "user_id": 9,
+        "name": "Glenna Reichert",
+        "posts": 10
+      },
+      {
+        "user_id": 10,
+        "name": "Clementina DuBuque",
+        "posts": 10
+      }
+    ],
+    "average_comments_per_post": 1.0
+  },
+  "invalid_records": [],
+  "endpoint_errors": {},
+  "runtime": {
+    "stages": {
+      "collection": 1.929960299999948,
+      "validation": 0.0013643000002048211,
+      "analytics": 0.00019630000133474823,
+      "storage": 0.2623187000008329
+    },
+    "collection_seconds": 1.929810700001326,
+    "total_seconds": 2.19454339999902
+  }
+}

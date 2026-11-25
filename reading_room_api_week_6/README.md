@@ -75,7 +75,6 @@ cp .env.example .env
 ```
 
 On Windows, copy `.env.example` to `.env` manually or run `Copy-Item .env.example .env` in PowerShell. 
-Change `SECRET_KEY` to a long random value before exposing the service.
 
 Create the database schema for a fresh local SQLite database:
 
@@ -154,25 +153,20 @@ A list response has this shape:
 }
 ```
 
-Import `postman/Reading-Room-API.postman_collection.json` into Postman for ready-made requests. The login request stores its access token in the collection variable automatically.
+Import `postman/Reading-Room-API.postman_collection.json` into Postman for ready-made requests.
+The login request stores its access token in the collection variable automatically.
 
 ## Automated tests
-
-Tests use an isolated in-memory SQLite database; they do not touch your local database.
 
 ```bash
 pytest
 ```
-
-The suite covers registration/login, duplicate accounts, invalid credentials, protected routes, CRUD, filtering/pagination and cross-account access isolation.
 
 ## Run the demo
 
 ```bash
 python -m scripts.demo
 ```
-
-The demo registers a sample account, logs in, creates a book, lists it and checks service health. Captured example output is included in `outputs/demo_output.txt`.
 
 ## PostgreSQL with Docker Compose
 
@@ -192,22 +186,6 @@ Stop services:
 docker compose down
 ```
 
-Persisted database data remains in the named Docker volume. To remove it too, use `docker compose down -v`.
-
-## Configuration
-
-Copy `.env.example` to `.env`. Supported settings include:
-
-| Variable | Purpose |
-|---|---|
-| `APP_NAME` | API title |
-| `APP_VERSION` | API version |
-| `API_V1_PREFIX` | Versioned route prefix |
-| `DATABASE_URL` | SQLAlchemy database URL |
-| `SECRET_KEY` | JWT signing secret |
-| `ACCESS_TOKEN_EXPIRE_MINUTES` | Token lifetime |
-| `CORS_ORIGINS` | Allowed browser origins as JSON array |
-
 ## Error behaviour
 
 - `400` / `409`: business conflict (duplicate account uses 409).
@@ -215,7 +193,3 @@ Copy `.env.example` to `.env`. Supported settings include:
 - `404`: resource not found or not owned by the current user.
 - `422`: invalid request body or query parameter (FastAPI/Pydantic validation).
 - `204`: successful delete with no response body.
-
-FastAPI's validation errors follow its standard structured `detail` response. Unexpected server errors should be logged and monitored in a deployed environment; do not expose stack traces to clients.
-
-See [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) for design rationale.

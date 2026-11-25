@@ -1,6 +1,7 @@
 # TaskFlow API
 
-A typed REST API built with Python, FastAPI, and Pydantic. It demonstrates RESTful endpoint design, request and response validation, dependency injection, HTTP status codes, JSON communication, structured errors, automated tests, and automatic API documentation.
+A typed REST API built with Python, FastAPI, and Pydantic. 
+It demonstrates RESTful endpoint design, request and response validation, dependency injection, HTTP status codes, JSON communication, structured errors, automated tests, and automatic API documentation.
 ![Docs](./screenshots/docs_api.jpg)
 
 ## Features
